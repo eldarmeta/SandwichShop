@@ -20,12 +20,28 @@ public class SandwichShop {
                 "Large :) \n" +
                 "Choose the size of your sandwich: ");
         String input = scanner.nextLine();
+        System.out.println("Are you want it loaded? \n" + " YES or NO \n");
+        String loadedTrue = scanner.nextLine();
         System.out.println("Are you a student?: \n" + "YES or NO");
         String studentTrue = scanner.nextLine();
         System.out.println("Are you a senior? 65 or older?  YES or NO ");
         String seniorTrue = scanner.nextLine();
 
-        if (studentTrue.equalsIgnoreCase("YES")){
+        if (studentTrue.equalsIgnoreCase("YES") && loadedTrue.equalsIgnoreCase("YES")){
+            System.out.println("You get 10% discount! ");
+            if (input.equalsIgnoreCase(R)) {
+                System.out.println("Your price is: $" + ((regularPrice + 1) - (regularPrice / 100) * 10) );
+            } else {
+                System.out.println("Your base price is: $" + ((largePrice + 1.75) - (largePrice / 100) * 10));
+            }
+          } else if (seniorTrue.equalsIgnoreCase("YES") && loadedTrue.equalsIgnoreCase("YES")) {
+            System.out.println("You get 20% discount!");
+            if (input.equalsIgnoreCase(R)) {
+                System.out.println("Your price is: $" + ((regularPrice + 1) - (regularPrice / 100) * 20));
+            } else {
+                System.out.println("Your base price is: $" + ((largePrice + 1.75) - (largePrice / 100) * 20));
+            }
+        } else if (studentTrue.equalsIgnoreCase("YES")){
             System.out.println("You get 10% discount! ");
             if (input.equalsIgnoreCase(R)) {
                 System.out.println("Your price is: $" + (regularPrice - (regularPrice / 100) * 10) );
